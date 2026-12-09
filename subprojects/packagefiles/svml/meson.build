@@ -5,7 +5,7 @@ project(
   meson_version: '>=1.1',
 )
 
-# npsr's -Doperation, yielded (meson_options.txt).
+# Set by npsr (python/_numpy_sr/meson.build): its -Doperation minus no_svml.
 operations = get_option('operation')
 if operations.length() == 0
   error('svml: -Doperation is required')

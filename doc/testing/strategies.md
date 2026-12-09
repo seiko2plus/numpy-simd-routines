@@ -12,3 +12,10 @@ are tested exhaustively, over their whole valid range.
 .. automodule:: numpy_sr.tests.test_trig
    :no-members:
 ```
+
+## Normalized sinc
+
+```{eval-rst}
+.. automodule:: numpy_sr.tests.test_sinc
+   :no-members:
+```

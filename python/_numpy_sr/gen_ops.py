@@ -16,7 +16,7 @@ import numpy.typing as npt
 
 from ._numpy_sr import Accuracy
 
-__all__ = ["OPERATIONS", "SIGNATURES", "OracleOps", "TargetOps"]
+__all__ = ["NO_SVML", "OPERATIONS", "SIGNATURES", "OracleOps", "TargetOps"]
 
 _F64 = npt.NDArray[np.float64]
 # The op's result has the dtype of its input.
@@ -24,6 +24,8 @@ FloatArray = TypeVar("FloatArray", npt.NDArray[np.float32], _F64)
 
 OPERATIONS: Final = {ops}
 SIGNATURES: Final = {{{sigs}}}
+# Ops svml_avx512 has no kernel for, so binds nothing.
+NO_SVML: Final = {no_svml}
 '''
 
 # The method per Signature (operations.h).
@@ -41,13 +43,20 @@ ORACLE = {
 
 
 def render(specs: list[str]) -> str:
-    sigs = dict(spec.split(":") for spec in specs)
+    # op:Signature, with ":nosvml" for an op SVML lacks
+    fields = [spec.split(":") for spec in specs]
+    sigs = {f[0]: f[1] for f in fields}
+    no_svml = sorted(f[0] for f in fields if "nosvml" in f[2:])
     ops = sorted(sigs)
     # repr() quotes with ', and ruff's formatter wants ".
     names = ", ".join(f'"{op}"' for op in ops)
     pairs = ", ".join(f'"{op}": "{sigs[op]}"' for op in ops)
     out = [
-        HEADER.format(ops=f"({names},)" if len(ops) == 1 else f"({names})", sigs=pairs)
+        HEADER.format(
+            ops=f"({names},)" if len(ops) == 1 else f"({names})",
+            sigs=pairs,
+            no_svml="(" + "".join(f'"{op}", ' for op in no_svml).rstrip(" ") + ")",
+        )
     ]
     for name, method in (("TargetOps", TARGET), ("OracleOps", ORACLE)):
         out.append(f"\n\nclass {name}(Protocol):")
@@ -56,6 +65,6 @@ def render(specs: list[str]) -> str:
 
 
 if __name__ == "__main__":
-    output, *specs = sys.argv[1:]  # op:Signature
+    output, *specs = sys.argv[1:]  # op:Signature[:nosvml]
     with open(output, "w") as f:
         f.write(render(specs))

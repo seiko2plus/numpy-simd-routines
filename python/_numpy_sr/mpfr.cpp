@@ -162,6 +162,36 @@ std::tuple<Array<T>, Array<double>> MpfrRefUlp(Array<T> x) {
   return {std::move(ref), std::move(res)};
 }
 
+// MPFR has no sinc: sinpi(x) / (pi*x) at 64 bits over rop's precision, then
+// rounded to rop. Like the other ops, the padded value stands in for the
+// exact one. sinc(±0) = 1, and the integers and ±inf give +0.
+int mpfr_sinc(mpfr_ptr rop, mpfr_srcptr op, mpfr_rnd_t rnd) {
+  if (mpfr_nan_p(op)) {
+    mpfr_set_nan(rop);
+    return 0;
+  }
+  if (mpfr_zero_p(op)) {
+    return mpfr_set_ui(rop, 1, rnd);
+  }
+  mpfr_t num, den;
+  mpfr_inits2(mpfr_get_prec(rop) + 64, num, den,
+              static_cast<mpfr_ptr>(nullptr));
+  int ternary = 0;
+  if (!mpfr_inf_p(op)) {
+    mpfr_sinpi(num, op, MPFR_RNDN);
+  }
+  if (mpfr_inf_p(op) || mpfr_zero_p(num)) {
+    mpfr_set_zero(rop, 1);
+  } else {
+    mpfr_const_pi(den, MPFR_RNDN);
+    mpfr_mul(den, den, op, MPFR_RNDN);
+    mpfr_div(num, num, den, MPFR_RNDN);
+    ternary = mpfr_set(rop, num, rnd);
+  }
+  mpfr_clears(num, den, static_cast<mpfr_ptr>(nullptr));
+  return ternary;
+}
+
 // No accuracy argument: always correctly rounded.
 template <typename OP, auto Fn>
 void BindOp(Binder& b) {

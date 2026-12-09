@@ -6,6 +6,7 @@
 #define NPSR_NPSR_H_
 #endif
 
+#include "npsr/sinc/inl.h"
 #include "npsr/trig/inl.h"
 
 #endif  // NPSR_NPSR_H_

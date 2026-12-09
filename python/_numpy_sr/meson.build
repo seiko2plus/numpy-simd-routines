@@ -24,14 +24,25 @@ pybind11_dep = dependency('pybind11', version: '>=3.0')
 
 # One foreach_target TU per op, generated from npsr-op.tmpl.cpp (ops build in
 # parallel and touching one op recompiles only that op), and
-# NPSR_OPERATIONS for operations.h.
+# NPSR_OPERATIONS for operations.h. svml.cpp gets the ops SVML has
+# (NPSR_SVML_OPERATIONS) and those it binds nothing for (NPSR_SVML_SKIPPED).
 op_sources = []
 op_list = ''
 op_specs = []
+svml_ops = []
+svml_list = ''
+svml_skipped = ''
 foreach op, sig : operations
   op_name = op.substring(0, 1).to_upper() + op.substring(1)
   op_list += 'NPSR_OPERATION(@0@,@1@,@2@)'.format(op_name, op, sig)
-  op_specs += op + ':' + sig
+  if op in no_svml
+    op_specs += op + ':' + sig + ':nosvml'
+    svml_skipped += 'NPSR_OPERATION(@0@,@1@,@2@)'.format(op_name, op, sig)
+  else
+    svml_ops += op
+    svml_list += 'NPSR_OPERATION(@0@,@1@,@2@)'.format(op_name, op, sig)
+    op_specs += op + ':' + sig
+  endif
   op_file = 'npsr_' + op + '.cpp'
   op_sources += configure_file(
     input: 'npsr-op.tmpl.cpp',
@@ -54,7 +65,10 @@ svml_enabled = (
 svml_link = []
 svml_cpp_args = ['-DNPSR_HAVE_SVML=0']
 if svml_enabled
-  svml_dep = subproject('svml').get_variable('svml_dep')
+  svml_dep = subproject(
+    'svml',
+    default_options: {'operation': svml_ops},
+  ).get_variable('svml_dep')
   # Isolated in its own -mavx512f library so the module still loads at baseline
   # ISA; these kernels only run when explicitly called (runtime-guarded).
   # Link order matters: the linker keeps the first copy of an inline function.
@@ -63,7 +77,12 @@ if svml_enabled
     'svml.cpp',
     include_directories: npsr_inc,
     # NPSR_HAVE_SVML must match module.cpp's view of TargetSVML::kIsEnabled.
-    cpp_args: ['-mavx512f', '-DNPSR_HAVE_SVML=1'] + op_cpp_args,
+    cpp_args: [
+      '-mavx512f',
+      '-DNPSR_HAVE_SVML=1',
+      '-DNPSR_SVML_OPERATIONS=' + svml_list,
+      '-DNPSR_SVML_SKIPPED=' + svml_skipped,
+    ] + op_cpp_args,
     gnu_symbol_visibility: 'hidden',
     # hwy_dep: target.h reads HWY_AVX3 for the ISA gate (headers only).
     dependencies: [pybind11_dep, hwy_dep, svml_dep],

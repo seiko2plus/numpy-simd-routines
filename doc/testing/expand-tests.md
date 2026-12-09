@@ -21,9 +21,13 @@ reference calls, so use the NumPy name, without `_`.
 signature, so the kernel needs that signature.
 
 `mpfr.cpp` and `svml.cpp` bind every op through `mpfr_<op>` and
-`__svml_<op>f16`, `__svml_<op>8` and their `_ha` variants. The SVML
-subproject builds the op's `svml_z0_<op>_*.s` files from the same
-`operation` list; if SVML has no files for the op, configure fails.
+`__svml_<op>f16`, `__svml_<op>8` and their `_ha` variants. Where MPFR has
+no function for the op, `mpfr.cpp` defines its own `mpfr_<op>` (as for
+`sinc`). The SVML subproject builds the op's `svml_z0_<op>_*.s` files from
+the same `operation` list; if SVML has no files for the op, configure fails,
+unless the op is in `no_svml` in `python/meson.build`: then
+`svml_avx512` binds nothing for it, `numpy_sr.target.NO_SVML` lists it and
+the tests skip that target for it.
 
 ## 2. Test it
 

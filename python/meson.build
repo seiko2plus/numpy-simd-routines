@@ -4,7 +4,10 @@ py = import('python').find_installation(pure: false)
 signatures = {
   'sin': 'Unary',
   'cos': 'Unary',
+  'sinc': 'Unary',
 }
+# Ops Intel SVML has no kernel for: svml_avx512 binds no function for them.
+no_svml = ['sinc']
 operations = {}
 foreach op : get_option('operation')
   if op not in signatures
@@ -41,6 +44,7 @@ py.install_sources(
   [
     'tests/__init__.py',
     'tests/test_argred.py',
+    'tests/test_sinc.py',
     'tests/test_target.py',
     'tests/test_trig.py',
     'tests/test_ulp.py',

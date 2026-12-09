@@ -204,8 +204,8 @@ def pytest_generate_tests(metafunc: pytest.Metafunc) -> None:
 
 
 def pytest_collection_modifyitems(config: pytest.Config, items: list) -> None:
-    """Deselect the tests of an unselected --operation, --dtype or --run, and
-    of a dtype the test's target doesn't support, and those left with no
+    """Deselect the tests of an unselected --operation, --dtype or --run, of
+    a dtype or op the test's target doesn't support, and those left with no
     target."""
     operations, dtypes = config.option.operation, config.option.dtype
     runs = config.option.run
@@ -225,6 +225,10 @@ def pytest_collection_modifyitems(config: pytest.Config, items: list) -> None:
             supported = getattr(target, "DTYPES", None)
             if supported is not None:
                 ok = ok and np.dtype(dtype).name in supported
+        # a reference may lack the op (svml_avx512 has no sinc)
+        target = params.get("target", params.get("npsr_target"))
+        if operation is not None and hasattr(target, "NAME"):
+            ok = ok and hasattr(target, operation)
         # `npsr_target` with only references selected: an empty parameter set
         ok = ok and all(
             hasattr(params.get(name), "NAME")

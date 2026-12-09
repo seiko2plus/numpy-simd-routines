@@ -84,9 +84,18 @@ void BindOp(Binder& b, F32Fn s_ha, F32Fn s_la, F64Fn d_ha, F64Fn d_la) {
            __svml_##op##8);                                             \
   }
 
-NPSR_OPERATIONS
+NPSR_SVML_OPERATIONS
 
 #undef NPSR_SVML_Unary
+#undef NPSR_OPERATION
+
+// SVML has no kernel for these (no_svml in python/meson.build): nothing bound.
+#define NPSR_OPERATION(OP, op, Sig) \
+  template <>                       \
+  void TargetSVML::Bind<Operation::OP>(Binder&) {}
+
+NPSR_SVML_SKIPPED
+
 #undef NPSR_OPERATION
 
 }  // namespace npsr::py

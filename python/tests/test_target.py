@@ -6,10 +6,12 @@ from pytest import mark
 
 @mark.parametrize("name", sorted(sr.targets))
 def test_operations(name):
-    """Every target binds exactly meson's op list (OPERATIONS), or none if this
-    CPU can't run it."""
+    """Every target binds exactly meson's op list (OPERATIONS), svml_avx512
+    without NO_SVML, or none if this CPU can't run it."""
     backend = sr.targets[name]
     ops = sorted(n for n in dir(backend) if not n.startswith("_"))
     ops = [n for n in ops if callable(getattr(backend, n))]
     want = sr.target.OPERATIONS if backend.IS_SUPPORTED else ()
+    if name == "svml_avx512":
+        want = tuple(op for op in want if op not in sr.target.NO_SVML)
     assert tuple(ops) == want

@@ -79,12 +79,22 @@ from numpy_sr import _ops
 from numpy_sr._numpy_sr import Accuracy
 from numpy_sr._ops import OracleOps, TargetOps
 
-__all__ = ["OPERATIONS", "SIGNATURES", "Backend", "Numpy", "Oracle", "Target"]
+__all__ = [
+    "NO_SVML",
+    "OPERATIONS",
+    "SIGNATURES",
+    "Backend",
+    "Numpy",
+    "Oracle",
+    "Target",
+]
 
 #: Every op the extension binds; the oracle has them all.
 OPERATIONS: Final = _ops.OPERATIONS
 #: Each op's signature (``operations.h``), e.g. ``"Unary"``.
 SIGNATURES: Final = _ops.SIGNATURES
+#: Ops ``svml_avx512`` binds nothing for: SVML has no kernel for them.
+NO_SVML: Final = _ops.NO_SVML
 
 
 class Backend(Protocol):
