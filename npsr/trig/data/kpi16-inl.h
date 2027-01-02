@@ -9,7 +9,8 @@
 
 HWY_BEFORE_NAMESPACE();
 namespace npsr::HWY_NAMESPACE::trig {
-inline constexpr auto kKPi16Table = MakeLut<double>(
+namespace {
+constexpr auto kKPi16Table = MakeLut<double>(
 // High parts of sin(k·π/16) where k = 0, 1, ..., 15
 {
 0.0, 0x1.8f8b83c69a60bp-3, 0x1.87de2a6aea963p-2, 0x1.1c73b39ae68c8p-1, 
@@ -35,6 +36,7 @@ inline constexpr auto kKPi16Table = MakeLut<double>(
 }
 
 );
+} // namespace
 inline HWY_ATTR void _dummy_suppress_unused_target(){}
 } // namespace npsr::HWY_NAMESPACE::trig
 HWY_AFTER_NAMESPACE();

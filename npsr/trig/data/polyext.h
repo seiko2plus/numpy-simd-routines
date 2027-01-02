@@ -4,20 +4,22 @@
 #define NPSR_TRIG_DATA_POLYEXT_H
 
 namespace npsr::trig::data {
+namespace {
 // sin(r) - r ~ r^3 (k[0] + k[1] r^2), for the Extended kernel
-template <typename T> inline constexpr char kSinPolyExt[] = {};
-template <> inline constexpr float kSinPolyExt<float>[] = {
+template <typename T> constexpr char kSinPolyExt[] = {};
+template <> constexpr float kSinPolyExt<float>[] = {
 -0x1.555556p-3f, 0x1.124c74p-7f, };
-template <> inline constexpr double kSinPolyExt<double>[] = {
+template <> constexpr double kSinPolyExt<double>[] = {
 -0x1.5555555554448p-3, 0x1.1110fabb1aeabp-7, };
 
 // cos(r) - 1 + r^2/2 ~ r^4 (k[0] + k[1] r^2); float has k[0] only
-template <typename T> inline constexpr char kCosPolyExt[] = {};
-template <> inline constexpr float kCosPolyExt<float>[] = {
+template <typename T> constexpr char kCosPolyExt[] = {};
+template <> constexpr float kCosPolyExt<float>[] = {
 0x1.5554fp-5f, };
-template <> inline constexpr double kCosPolyExt<double>[] = {
+template <> constexpr double kCosPolyExt<double>[] = {
 0x1.55555555549e7p-5, -0x1.6c16a86b10cep-10, };
 
+} // namespace
 } // namespace npsr::trig::data
 
 #endif // NPSR_TRIG_DATA_POLYEXT_H

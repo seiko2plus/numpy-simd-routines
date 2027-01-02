@@ -42,10 +42,10 @@ Append(
   "// Coefficients {c3, c5, c7, c9} for the f32 PolyLow in npsr/trig/low-inl.h:",
   "// one set tuned for the sin path and one for the cos path, per FMA mode.",
   "// See polyf32.h.sol for the recipe, pins and measured worst cases.",
-  "template <bool FMA> inline constexpr float kPolyLowF32Sin[] = " @ CArrayT(Float32, vFmaSin, 4) @ ";",
-  "template <bool FMA> inline constexpr float kPolyLowF32Cos[] = " @ CArrayT(Float32, vFmaCos, 4) @ ";",
-  "template <> inline constexpr float kPolyLowF32Sin<false>[] = " @ CArrayT(Float32, vNoFmaSin, 4) @ ";",
-  "template <> inline constexpr float kPolyLowF32Cos<false>[] = " @ CArrayT(Float32, vNoFmaCos, 4) @ ";",
+  "template <bool FMA> constexpr float kPolyLowF32Sin[] = " @ CArrayT(Float32, vFmaSin, 4) @ ";",
+  "template <bool FMA> constexpr float kPolyLowF32Cos[] = " @ CArrayT(Float32, vFmaCos, 4) @ ";",
+  "template <> constexpr float kPolyLowF32Sin<false>[] = " @ CArrayT(Float32, vNoFmaSin, 4) @ ";",
+  "template <> constexpr float kPolyLowF32Cos<false>[] = " @ CArrayT(Float32, vNoFmaCos, 4) @ ";",
   ""
 );
 
@@ -79,8 +79,8 @@ Append(
   "// Degree-9 odd minimax sin(r) on [2^-30, pi/2 + 0.002] for the f32 High path",
   "// in trig/high-inl.h; c1 is fitted, not pinned to 1. See polyf32.h.sol.",
   "// Relative error < " @ vErrHighStr @ " ulp(f32). Coefficients {c1, c3, c5, c7, c9}.",
-  "template <typename T> inline constexpr char kPolyHigh[] = {};",
-  "template <> inline constexpr double kPolyHigh<float>[] = " @
+  "template <typename T> constexpr char kPolyHigh[] = {};",
+  "template <> constexpr double kPolyHigh<float>[] = " @
   CArrayT(Float64, Coeffs(vHigh, [|1, 3, 5, 7, 9|]), 3) @ ";",
   ""
 );

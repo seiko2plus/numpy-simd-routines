@@ -44,18 +44,18 @@ procedure ApproxLut4_(pT, pQuad) {
 
 // The primary templates are placeholders; only float and double exist
 Append(
-  "template <typename T> inline constexpr char kSinApproxTable[] = {};",
-  "template <> inline constexpr float kSinApproxTable<float>[] = ",
+  "template <typename T> constexpr char kSinApproxTable[] = {};",
+  "template <> constexpr float kSinApproxTable<float>[] = ",
   ApproxLut4_(Float32, 0),
   "",
-  "template <> inline constexpr double kSinApproxTable<double>[] = ",
+  "template <> constexpr double kSinApproxTable<double>[] = ",
   ApproxLut4_(Float64, 0),
   "",
-  "template <typename T> inline constexpr char kCosApproxTable[] = {};",
-  "template <> inline constexpr float kCosApproxTable<float>[] = ",
+  "template <typename T> constexpr char kCosApproxTable[] = {};",
+  "template <> constexpr float kCosApproxTable<float>[] = ",
   ApproxLut4_(Float32, 1),
   "",
-  "template <> inline constexpr double kCosApproxTable<double>[] = ",
+  "template <> constexpr double kCosApproxTable<double>[] = ",
   ApproxLut4_(Float64, 1),
   ""
 );

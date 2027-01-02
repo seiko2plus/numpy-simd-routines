@@ -28,17 +28,17 @@ vF64 = Fit_(Float64, 512, [|3, 5|], [|4, 6|]);
 
 Append(
   "// sin(r) - r ~ r^3 (k[0] + k[1] r^2), for the Extended kernel",
-  "template <typename T> inline constexpr char kSinPolyExt[] = {};",
-  "template <> inline constexpr float kSinPolyExt<float>[] = " @
+  "template <typename T> constexpr char kSinPolyExt[] = {};",
+  "template <> constexpr float kSinPolyExt<float>[] = " @
   CArrayT(Float32, vF32[0], 4) @ ";",
-  "template <> inline constexpr double kSinPolyExt<double>[] = " @
+  "template <> constexpr double kSinPolyExt<double>[] = " @
   CArrayT(Float64, vF64[0], 4) @ ";",
   "",
   "// cos(r) - 1 + r^2/2 ~ r^4 (k[0] + k[1] r^2); float has k[0] only",
-  "template <typename T> inline constexpr char kCosPolyExt[] = {};",
-  "template <> inline constexpr float kCosPolyExt<float>[] = " @
+  "template <typename T> constexpr char kCosPolyExt[] = {};",
+  "template <> constexpr float kCosPolyExt<float>[] = " @
   CArrayT(Float32, vF32[1], 4) @ ";",
-  "template <> inline constexpr double kCosPolyExt<double>[] = " @
+  "template <> constexpr double kCosPolyExt<double>[] = " @
   CArrayT(Float64, vF64[1], 4) @ ";",
   ""
 );

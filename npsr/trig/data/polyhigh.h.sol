@@ -25,11 +25,11 @@ vCos = PolyFit(Float64, cos(x), [|2, 4, 6, 8|], vI, absolute, 1, [|-1|]);
 
 Append(
   "// sin(r) - r ~ r^3 (k[0] + k[1] r^2 + k[2] r^4 + k[3] r^6)",
-  "inline constexpr double kSinPolyHighF64[] = " @
+  "constexpr double kSinPolyHighF64[] = " @
   CArrayT(Float64, Coeffs(vSin, [|3, 5, 7, 9|]), 4) @ ";",
   "",
   "// cos(r) - 1 ~ r^2 (k[0] + k[1] r^2 + k[2] r^4 + k[3] r^6)",
-  "inline constexpr double kCosPolyHighF64[] = " @
+  "constexpr double kCosPolyHighF64[] = " @
   CArrayT(Float64, Coeffs(vCos, [|2, 4, 6, 8|]), 4) @ ";",
   ""
 );

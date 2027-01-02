@@ -21,22 +21,22 @@ procedure KArray_(pArgs = ...) {
 // - Various precision requirements
 Append(
   // Generic template declaration
-  "template <typename T, bool FMA> inline constexpr char kPi[] = {};",
+  "template <typename T, bool FMA> constexpr char kPi[] = {};",
   
   // Float π constants for Low precision implementation
-  "template <> inline constexpr float kPi<float, true>[] = " @
+  "template <> constexpr float kPi<float, true>[] = " @
   KArray_(Float32, pi, [|RN, 24, 24, 24|]),  // FMA: 3x24-bit pieces (full precision each)
   
-  "template <> inline constexpr float kPi<float, false>[] = " @
+  "template <> constexpr float kPi<float, false>[] = " @
   KArray_(Float32, pi, [|RD, 11, 11, 11|], [|RN, 24|]), // no FMA: 3x11-bit + 1x24-bit
   // The 11-bit pieces ensure n*πᵢ is exact (no rounding) for integer
   // |n| < 2^13 and half-integer (cosine) |n| < 2^12
   
   // Double π constants for Low precision implementation
-  "template <> inline constexpr double kPi<double, true>[] = " @
+  "template <> constexpr double kPi<double, true>[] = " @
   KArray_(Float64, pi, [|RN, 53, 53, 53|]), // FMA: 3x53-bit pieces
   
-  "template <> inline constexpr double kPi<double, false>[] = " @
+  "template <> constexpr double kPi<double, false>[] = " @
   KArray_(Float64, pi, [|RN, 24, 24, 24|], [|RN, 53|]), // no FMA: 3x24-bit + 1x53-bit
   // The 24-bit pieces ensure n*πᵢ is exact (no rounding) for the low path's
   // largest quotient; the 53-bit tail sits at 2^-76 so its inexact product
@@ -53,20 +53,20 @@ Append(
   // only for |x| < 2^23). The tail's product rounds by at most 2^-74 up to the
   // 12,500 cutover, 2^-23 of a result ULP at the closest approach to a
   // multiple of π.
-  "template <typename T, bool FMA> inline constexpr char kPiHigh[] = {};",
-  "template <> inline constexpr double kPiHigh<float, true>[] = " @
+  "template <typename T, bool FMA> constexpr char kPiHigh[] = {};",
+  "template <> constexpr double kPiHigh<float, true>[] = " @
   KArray_(Float64, pi, [|RN, 53, 53|]),
 
-  "template <> inline constexpr double kPiHigh<float, false>[] = " @
+  "template <> constexpr double kPiHigh<float, false>[] = " @
   KArray_(Float64, pi, [|RN, 31|], [|RN, 53|]),
   "",
   
   // 2π in two pieces, for the Extended kernel's r = 2π·t, t the rest in turns
-  "template <typename T> inline constexpr char kPiMul2[] = {};",
-  "template <> inline constexpr float kPiMul2<float>[] = " @
+  "template <typename T> constexpr char kPiMul2[] = {};",
+  "template <> constexpr float kPiMul2<float>[] = " @
   KArray_(Float32, pi*2, [|RN, 24, 24|]),  // 2x24-bit pieces
   
-  "template <> inline constexpr double kPiMul2<double>[] = " @
+  "template <> constexpr double kPiMul2<double>[] = " @
   KArray_(Float64, pi*2, [|RN, 53, 53|]),  // 2x53-bit pieces
   "" 
 );
@@ -79,27 +79,27 @@ Append(
 // round; the tail sits at 2^-91, so its product rounds ~2^-117, harmless
 // even for tiny reduced arguments
 Append(
-  "template <bool FMA> inline constexpr double kPiDiv16[] = " @
+  "template <bool FMA> constexpr double kPiDiv16[] = " @
   KArray_(Float64, pi/16, [|RN, 53|], [|RN, 29|], [|RN, 53|]),
 
-  "template <> inline constexpr double kPiDiv16<false>[] = " @
+  "template <> constexpr double kPiDiv16<false>[] = " @
   KArray_(Float64, pi/16, [|RN, 27, 27|], [|RN, 29|], [|RN, 53|]),
   "",
   
   // Simple scalar constants
   "// The primaries have no value: a type without one does not compile",
-  "template <typename T> inline constexpr T kInvPi;",
-  "template <> inline constexpr float kInvPi<float> = " @ single(1/pi) @ "f;",  
-  "template <> inline constexpr double kInvPi<double> = " @ double(1/pi) @ ";",
+  "template <typename T> constexpr T kInvPi;",
+  "template <> constexpr float kInvPi<float> = " @ single(1/pi) @ "f;",  
+  "template <> constexpr double kInvPi<double> = " @ double(1/pi) @ ";",
   "",
   
-  "template <typename T> inline constexpr T kHalfPi;",
-  "template <> inline constexpr float kHalfPi<float> = " @ single(pi/2) @ "f;",
-  "template <> inline constexpr double kHalfPi<double> = " @ double(pi/2) @ ";",
+  "template <typename T> constexpr T kHalfPi;",
+  "template <> constexpr float kHalfPi<float> = " @ single(pi/2) @ "f;",
+  "template <> constexpr double kHalfPi<double> = " @ double(pi/2) @ ";",
   "",
   
-  "template <typename T> inline constexpr T k16DivPi;",
-  "template <> inline constexpr double k16DivPi<double> = " @ double(16/pi) @ ";",
+  "template <typename T> constexpr T k16DivPi;",
+  "template <> constexpr double k16DivPi<double> = " @ double(16/pi) @ ";",
   ""
 );
 

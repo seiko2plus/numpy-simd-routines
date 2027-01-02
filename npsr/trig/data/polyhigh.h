@@ -4,16 +4,18 @@
 #define NPSR_TRIG_DATA_POLYHIGH_H
 
 namespace npsr::trig::data {
+namespace {
 // sin(r) - r ~ r^3 (k[0] + k[1] r^2 + k[2] r^4 + k[3] r^6)
-inline constexpr double kSinPolyHighF64[] = {
+constexpr double kSinPolyHighF64[] = {
 -0x1.5555555555555p-3, 0x1.111111110f5ccp-7, -0x1.a01a0109f9812p-13, 0x1.71cade3b171dfp-19, 
 };
 
 // cos(r) - 1 ~ r^2 (k[0] + k[1] r^2 + k[2] r^4 + k[3] r^6)
-inline constexpr double kCosPolyHighF64[] = {
+constexpr double kCosPolyHighF64[] = {
 -0x1.ffffffffffffep-2, 0x1.555555555076bp-5, -0x1.6c16c099dd5adp-10, 0x1.9fff324144d68p-16, 
 };
 
+} // namespace
 } // namespace npsr::trig::data
 
 #endif // NPSR_TRIG_DATA_POLYHIGH_H

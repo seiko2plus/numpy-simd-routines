@@ -4,8 +4,9 @@
 #define NPSR_TRIG_DATA_APPROX_H
 
 namespace npsr::trig::data {
-template <typename T> inline constexpr char kSinApproxTable[] = {};
-template <> inline constexpr float kSinApproxTable<float>[] = 
+namespace {
+template <typename T> constexpr char kSinApproxTable[] = {};
+template <> constexpr float kSinApproxTable<float>[] = 
 {
 0.0f, 0x1p0f, 0.0f, 0.0f, 
 -0x1.3bcfbep-12f, 0x1p0f, 0x1.92156p-6f, -0x1.0b933p-31f, 
@@ -265,7 +266,7 @@ template <> inline constexpr float kSinApproxTable<float>[] =
 -0x1.3bcfbep-12f, 0x1p0f, -0x1.92156p-6f, 0x1.0b933p-31f, 
 };
 
-template <> inline constexpr double kSinApproxTable<double>[] = 
+template <> constexpr double kSinApproxTable<double>[] = 
 {
 0.0, 0x1p0, 0.0, 0.0, 
 -0x1.3bd2c8da49511p-14, 0x1p0, 0x1.921d1fcdec784p-7, 0x1.9878eap-61, 
@@ -781,8 +782,8 @@ template <> inline constexpr double kSinApproxTable<double>[] =
 -0x1.3bd2c8da49511p-14, 0x1p0, -0x1.921d1fcdec784p-7, -0x1.9878eap-61, 
 };
 
-template <typename T> inline constexpr char kCosApproxTable[] = {};
-template <> inline constexpr float kCosApproxTable<float>[] = 
+template <typename T> constexpr char kCosApproxTable[] = {};
+template <> constexpr float kCosApproxTable<float>[] = 
 {
 0.0f, 0.0f, 0x1p0f, 0.0f, 
 0x1.b7aa82p-8f, -0x1p-5f, 0x1.ffd886p-1f, 0x1.099a18p-30f, 
@@ -1042,7 +1043,7 @@ template <> inline constexpr float kCosApproxTable<float>[] =
 -0x1.b7aa82p-8f, 0x1p-5f, 0x1.ffd886p-1f, 0x1.099a18p-30f, 
 };
 
-template <> inline constexpr double kCosApproxTable<double>[] = 
+template <> constexpr double kCosApproxTable<double>[] = 
 {
 0.0, 0.0, 0x1p0, 0.0, 
 0x1.b78b80c84e1eep-9, -0x1p-6, 0x1.fff62169b92dbp-1, 0x1.5dda3cp-55, 
@@ -1558,6 +1559,7 @@ template <> inline constexpr double kCosApproxTable<double>[] =
 -0x1.b78b80c84e1eep-9, 0x1p-6, 0x1.fff62169b92dbp-1, 0x1.5dda3cp-55, 
 };
 
+} // namespace
 } // namespace npsr::trig::data
 
 #endif // NPSR_TRIG_DATA_APPROX_H

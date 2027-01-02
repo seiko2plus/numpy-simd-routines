@@ -36,13 +36,13 @@ Append(
   "// Coefficients {c3, c5, ..., c17} for the f64 PolyLow in",
   "// npsr/trig/low-inl.h: one set tuned for the sin path and one for the cos",
   "// path, per FMA mode. See polyf64.h.sol for the pins and measured errors.",
-  "template <bool FMA> inline constexpr double kPolyLowF64Sin[] = " @
+  "template <bool FMA> constexpr double kPolyLowF64Sin[] = " @
   CArrayT(Float64, vFmaSin, 3) @ ";",
-  "template <bool FMA> inline constexpr double kPolyLowF64Cos[] = " @
+  "template <bool FMA> constexpr double kPolyLowF64Cos[] = " @
   CArrayT(Float64, vFmaCos, 3) @ ";",
-  "template <> inline constexpr double kPolyLowF64Sin<false>[] = " @
+  "template <> constexpr double kPolyLowF64Sin<false>[] = " @
   CArrayT(Float64, vNoFmaSin, 3) @ ";",
-  "template <> inline constexpr double kPolyLowF64Cos<false>[] = " @
+  "template <> constexpr double kPolyLowF64Cos<false>[] = " @
   CArrayT(Float64, vNoFmaCos, 3) @ ";",
   ""
 );

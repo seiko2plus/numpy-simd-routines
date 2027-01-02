@@ -22,11 +22,11 @@ procedure ReductionTable_(pT) {
 };
 
 Append(
-  "template <typename T> inline constexpr T kLargeReductionTable[] = {};",
-  "template <> inline constexpr uint32_t kLargeReductionTable<float>[] = " @
+  "template <typename T> constexpr T kLargeReductionTable[] = {};",
+  "template <> constexpr uint32_t kLargeReductionTable<float>[] = " @
   ReductionTable_(Float32),
   "",
-  "template <> inline constexpr uint64_t kLargeReductionTable<double>[] = " @
+  "template <> constexpr uint64_t kLargeReductionTable<double>[] = " @
   ReductionTable_(Float64),
   ""
 );

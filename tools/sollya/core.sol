@@ -295,6 +295,8 @@ procedure WriteCPPHeader(pNamespace = ...) {
     $.pre = $.pre :. (vNamespace @ " {");
     $.post = $.post :. ("} // " @ vNamespace);
   };
+  // Internal linkage: a library that embeds another npsr keeps its own data
+  $.pre = $.pre :. "namespace {";
   
   $.post = $.post @ [|
     "",
@@ -302,6 +304,7 @@ procedure WriteCPPHeader(pNamespace = ...) {
   |];
   
   Prepend @ $.pre;
+  Append("} // namespace");
   Append @ $.post;
   Write();
 };
@@ -330,6 +333,8 @@ procedure WriteHighwayHeader(pNamespace = ...) {
     $.pre = $.pre :. (vNamespace @ " {");
     $.post = $.post :. ("} // " @ vNamespace);
   };
+  // Internal linkage: a library that embeds another npsr keeps its own data
+  $.pre = $.pre :. "namespace {";
   
   $.post = $.post @ [|
     "HWY_AFTER_NAMESPACE();",
@@ -338,6 +343,7 @@ procedure WriteHighwayHeader(pNamespace = ...) {
   
   Prepend @ $.pre;
   // to suppress the unused 'target' attribute warning from '#pragma clang attribute push'
+  Append("} // namespace");
   Append @ [|"inline HWY_ATTR void _dummy_suppress_unused_target(){}"|]; 
   Append @ $.post;
   Write();

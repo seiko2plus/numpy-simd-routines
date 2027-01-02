@@ -38,7 +38,7 @@ procedure PackedLows_() {
 };
 
 Append(
-  "inline constexpr auto kKPi16Table = MakeLut<double>(",
+  "constexpr auto kKPi16Table = MakeLut<double>(",
   "// High parts of sin(k·π/16) where k = 0, 1, ..., 15",
   CArrayT(Float64, Values_(sin(x)), 4) @ ",",
   "// High parts of cos(k·π/16) where k = 0, 1, ..., 15",

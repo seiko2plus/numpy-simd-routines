@@ -4,8 +4,9 @@
 #define NPSR_TRIG_DATA_REDUCTION_H
 
 namespace npsr::trig::data {
-template <typename T> inline constexpr T kLargeReductionTable[] = {};
-template <> inline constexpr uint32_t kLargeReductionTable<float>[] = {
+namespace {
+template <typename T> constexpr T kLargeReductionTable[] = {};
+template <> constexpr uint32_t kLargeReductionTable<float>[] = {
 0u, 0u, 0u, 
 0u, 0u, 0u, 
 0u, 0u, 0u, 
@@ -264,7 +265,7 @@ template <> inline constexpr uint32_t kLargeReductionTable<float>[] = {
 2590957677u, 2974469278u, 566763775u, 
 };
 
-template <> inline constexpr uint64_t kLargeReductionTable<double>[] = {
+template <> constexpr uint64_t kLargeReductionTable<double>[] = {
 0ull, 0ull, 0ull, 
 0ull, 0ull, 0ull, 
 0ull, 0ull, 0ull, 
@@ -2315,6 +2316,7 @@ template <> inline constexpr uint64_t kLargeReductionTable<double>[] = {
 11451281316545686772ull, 2082877621603641775ull, 17113331680396190040ull, 
 };
 
+} // namespace
 } // namespace npsr::trig::data
 
 #endif // NPSR_TRIG_DATA_REDUCTION_H
